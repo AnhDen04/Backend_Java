@@ -1,0 +1,198 @@
+### [1.1] Dang ky ADMIN - PhanAnh
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"username": "PhanAnh", "password": "123456", "email": "phananh@gmail.com"}
+
+### [1.2] Dang ky USER - CaoLinh
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"username": "CaoLinh", "password": "123456", "email": "caolinh@gmail.com"}
+
+### [1.3] Dang nhap PhanAnh - lay token ADMIN
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{"username": "PhanAnh", "password": "123456"}
+
+### [1.4] Dang nhap CaoLinh - lay token USER
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{"username": "CaoLinh", "password": "123456"}
+
+### [1.5] Dang ky thieu email - phai bao loi 400
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"username": "TestUser", "password": "123456"}
+
+### [1.6] Dang nhap sai mat khau - phai bao loi 403
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{"username": "PhanAnh", "password": "sai_mat_khau"}
+
+### [2.1] GET tat ca san pham - public - lan 1 Cache MISS
+GET http://localhost:8080/api/products
+
+### [2.2] GET tat ca san pham - lan 2 Cache HIT
+GET http://localhost:8080/api/products
+
+### [2.3] POST tao san pham moi - can token ADMIN
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+{"name": "Ao Hoodie PhanAnh Edition", "price": 450000, "description": "Ao hoodie chat luong cao", "stockQuantity": 50}
+
+### [2.4] POST tao san pham gia am - phai bao loi 400
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+{"name": "San pham loi", "price": -10000, "description": "Gia am phai bi tu choi", "stockQuantity": 5}
+
+### [2.5] POST tao san pham khong token - phai bao loi 403
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "Hack san pham", "price": 1000, "description": "Khong co token", "stockQuantity": 1}
+
+### [2.6] POST tao san pham bang token USER - phai bao loi 403
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDYW9MaW5oIiwiaWF0IjoxNzgwNjI1MzE5LCJleHAiOjE3ODA3MTE3MTl9.VxTeQtrEXlyPeBwehhfOISULiw97AucDLyW0fTVZLMg
+
+{"name": "CaoLinh muon them hang", "price": 100000, "description": "User khong duoc phep", "stockQuantity": 10}
+
+### [2.7] GET chi tiet san pham ID=3 - viewCount tang 1
+GET http://localhost:8080/api/products/3
+
+### [2.8] GET chi tiet san pham ID=3 - viewCount tang them 1
+GET http://localhost:8080/api/products/3
+
+### [2.9] GET chi tiet san pham ID=3 - viewCount tang them 1 nua
+GET http://localhost:8080/api/products/3
+
+### [2.10] PUT cap nhat san pham ID=3 - can token ADMIN
+PUT http://localhost:8080/api/products/3
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+{"name": "San pham da cap nhat boi PhanAnh", "price": 399000, "description": "Giam gia 50k", "stockQuantity": 60}
+
+### [2.11] PUT cap nhat bang token USER - phai bao loi 403
+PUT http://localhost:8080/api/products/3
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDYW9MaW5oIiwiaWF0IjoxNzgwNjI1MzE5LCJleHAiOjE3ODA3MTE3MTl9.VxTeQtrEXlyPeBwehhfOISULiw97AucDLyW0fTVZLMg
+
+{"name": "CaoLinh muon sua", "price": 1, "description": "User khong duoc sua", "stockQuantity": 999}
+
+### [2.12] DELETE xoa san pham ID=3 - can token ADMIN
+DELETE http://localhost:8080/api/products/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+
+### [2.13] GET san pham vua xoa - phai bao loi 404
+GET http://localhost:8080/api/products/3
+
+### [2.14] DELETE xoa san pham bang token USER - phai bao loi 403
+DELETE http://localhost:8080/api/products/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDYW9MaW5oIiwiaWF0IjoxNzgwNjI1MzE5LCJleHAiOjE3ODA3MTE3MTl9.VxTeQtrEXlyPeBwehhfOISULiw97AucDLyW0fTVZLMg
+
+### [3.1] GET tat ca binh luan san pham ID=4 - public
+GET http://localhost:8080/api/comments/product/4
+
+### [3.2] POST viet binh luan - CaoLinh
+POST http://localhost:8080/api/comments
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDYW9MaW5oIiwiaWF0IjoxNzgwNjI1MzE5LCJleHAiOjE3ODA3MTE3MTl9.VxTeQtrEXlyPeBwehhfOISULiw97AucDLyW0fTVZLMg
+
+
+{"productId": 4, "content": "San pham rat tot, giao hang nhanh!"}
+
+### [3.3] POST viet binh luan - PhanAnh
+POST http://localhost:8080/api/comments
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+{"productId": 4, "content": "Cam on ban da mua hang!"}
+
+### [3.4] POST viet binh luan khong token - phai bao loi 403
+POST http://localhost:8080/api/comments
+Content-Type: application/json
+
+{"productId": 4, "content": "Binh luan khong co token"}
+
+### [3.5] PUT sua binh luan ID=1 - dung chu so huu CaoLinh
+PUT http://localhost:8080/api/comments/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDYW9MaW5oIiwiaWF0IjoxNzgwNjI1MzE5LCJleHAiOjE3ODA3MTE3MTl9.VxTeQtrEXlyPeBwehhfOISULiw97AucDLyW0fTVZLMg
+
+{"productId": 4, "content": "Da chinh sua: San pham OK nhung size hoi nho!"}
+
+### [3.6] PUT sua binh luan cua nguoi khac - phai bao loi 403
+PUT http://localhost:8080/api/comments/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+{"productId": 4, "content": "PhanAnh hack binh luan CaoLinh!"}
+
+### [3.7] DELETE xoa binh luan ID=1 - dung chu so huu
+DELETE http://localhost:8080/api/comments/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDYW9MaW5oIiwiaWF0IjoxNzgwNjI1MzE5LCJleHAiOjE3ODA3MTE3MTl9.VxTeQtrEXlyPeBwehhfOISULiw97AucDLyW0fTVZLMg
+
+### [3.8] GET binh luan sau khi xoa - khong con nua
+GET http://localhost:8080/api/comments/product/4
+
+### [4.1] SEARCH tim kiem - Giay
+GET http://localhost:8080/api/search/products?keyword=Giay
+
+### [4.2] SEARCH tim kiem - Ao
+GET http://localhost:8080/api/search/products?keyword=Ao
+
+### [4.3] SEARCH fuzzy sai chinh ta - sneker
+GET http://localhost:8080/api/search/products?keyword=sneker
+
+### [4.4] SEARCH phan trang trang 0 size 2
+GET http://localhost:8080/api/search/products?keyword=a&page=0&size=2
+
+### [4.5] SEARCH phan trang trang 1 size 2
+GET http://localhost:8080/api/search/products?keyword=a&page=1&size=2
+
+### [4.6] SEARCH qua gRPC
+GET http://localhost:8080/api/search/products/grpc?keyword=Giay
+
+### [4.7] ELASTICSEARCH kiem tra truc tiep
+GET http://localhost:9200/products/_search
+
+### [5.1] REDIS luu gia tri
+GET http://localhost:8080/api/redis-test/save?key=PhanAnh&value=AdminXinChao
+
+### [5.2] REDIS doc gia tri - phai tra ve AdminXinChao
+GET http://localhost:8080/api/redis-test/get?key=PhanAnh
+
+### [5.3] REDIS luu them gia tri
+GET http://localhost:8080/api/redis-test/save?key=CaoLinh&value=UserXinChao
+
+### [5.4] REDIS doc gia tri CaoLinh
+GET http://localhost:8080/api/redis-test/get?key=CaoLinh
+
+### [6.1] KAFKA tao san pham test sync ES
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+{"name": "Tui Xach PhanAnh Luxury", "price": 1200000, "description": "Test Kafka sync ES", "stockQuantity": 5}
+
+### [6.2] SEARCH kiem tra ES co san pham moi chua
+GET http://localhost:8080/api/search/products?keyword=PhanAnh
+
+### [6.3] KAFKA xoa san pham ES xoa theo - thay ID tu buoc 6.1
+DELETE http://localhost:8080/api/products/9
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJQaGFuQW5oIiwiaWF0IjoxNzgwNjI1MjkzLCJleHAiOjE3ODA3MTE2OTN9.b90kWk0p1JpNbm4YsNnDT9F8db73HHv11ju38mfRYXw
+
+### [6.4] SEARCH tim lai sau khi xoa - phai rong
+GET http://localhost:8080/api/search/products?keyword=PhanAnh

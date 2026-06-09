@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+// Cấu hình package tự sinh code cho Java
+option java_multiple_files = true;
+option java_package = "com.shop.grpc.search";
+option java_outer_classname = "SearchProto";
+
+message SearchProductRequest {
+  string keyword = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message ProductResponse {
+  int64 id = 1;
+  string name = 2;
+  double price = 3;
+  int64 views = 4;
+}
+
+message SearchProductResponse {
+  repeated ProductResponse products = 1;
+  int64 totalElements = 2;
+}
+
+service SearchService {
+  rpc SearchProducts (SearchProductRequest) returns (SearchProductResponse);
+}
